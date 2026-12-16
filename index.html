@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Description lue par Google et par les réseaux sociaux -->
+  <meta name="description" content="Portfolio de Zouhair Hakim, étudiant en BTS SIO option SLAM">
+  <title>Portfolio de Zouhair Hakim | BTS SIO</title>
+  <!-- NOUVEAU (séance 2) : police Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Play:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ET MENU ===== -->
+  <header>
+    <p class="logo">Zouhair Hakim</p>
+
+    <!-- NOUVEAU : bouton menu pour téléphone (bonus) -->
+    <button id="burger" class="burger" aria-label="Ouvrir le menu">☰</button>
+
+    <nav id="menu">
+      <button class="lien-menu" data-onglet="accueil">Accueil</button>
+      <button class="lien-menu" data-onglet="cv">CV</button>
+      <button class="lien-menu" data-onglet="parcours">Parcours</button>
+      <button class="lien-menu" data-onglet="experiences">Stages</button>
+      <button class="lien-menu" data-onglet="e5">E5</button>
+      <button class="lien-menu" data-onglet="e6">E6</button>
+      <button class="lien-menu" data-onglet="veille">Veille</button>
+      <button class="lien-menu" data-onglet="contact">Contact</button>
+    </nav>
+
+    <!-- NOUVEAU : bouton mode sombre -->
+    <button id="theme" class="bouton-theme">Mode sombre</button>
+  </header>
+
+  <main>
+    <!-- ===== ACCUEIL ===== -->
+    <section id="accueil" class="onglet active">
+
+      <!-- NOUVEAU : section « héros » (la grande bannière d'accueil) -->
+      <div class="hero">
+        <img src="images/photo.svg" alt="Photo de Zouhair Hakim" class="photo">
+        <div>
+          <h1>Zouhair Hakim</h1>
+          <p class="sous-titre">Étudiant en BTS SIO, option SLAM</p>
+          <p>Passionné par le développement web, je recherche une alternance pour concevoir des applications utiles.</p>
+          <!-- data-onglet : ces boutons ouvrent un onglet, comme le menu -->
+          <button class="bouton" data-onglet="e5">Voir mes réalisations</button>
+          <a class="bouton bouton-secondaire" href="cv.pdf" target="_blank">Mon CV</a>
+        </div>
+      </div>
+
+      <!-- NOUVEAU : badges de compétences -->
+      <h2>Mes compétences</h2>
+      <ul class="badges">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git et GitHub</li>
+        <li>GLPI</li>
+        <li>Travail en équipe</li>
+      </ul>
+    </section>
+
+    <!-- ===== CV ===== -->
+    <section id="cv" class="onglet">
+      <h2>Mon CV</h2>
+      <p>Téléchargez mon CV au format PDF :</p>
+      <a class="bouton" href="CV_ARSHAD-RAJA_Zouhair-Hakim_BTS-SIO-SLAM.pdf" target="""C:\Users\stagiaire\Downloads\mon-portfolio-20261216T082335Z-1-001\mon-portfolio_v2\CV_ARSHAD-RAJA_Zouhair-Hakim_BTS-SIO-SLAM.pdf">Télécharger mon CV</a>
+    </section>
+
+    <!-- ===== PARCOURS : NOUVEAU, une frise chronologique ===== -->
+    <section id="parcours" class="onglet">
+      <h2>Mon parcours</h2>
+      <ul class="frise">
+        <li>
+          <span class="annee">2026 à 2028</span>
+          <h3>BTS SIO, option SLAM</h3>
+          <p>École Nexa Digital School, Paris</p>
+        </li>
+        <li>
+          <span class="annee">2024</span>
+          <h3>Baccalauréat général</h3>
+          <p>Lycée Jean Renoir, spécialité Mathématiques et Sciences Vie et Terre</p>
+        </li>
+        <li>
+          <span class="annee">2021</span>
+          <h3>Certification PIX</h3>
+          <p>Compétences numériques</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== STAGES ===== -->
+    <section id="experiences" class="onglet">
+      <h2>Stages et alternance</h2>
+      <article class="carte">
+        <h3>Recherche de stage</h3>
+        <p>Je recherche une alternance ou un stage de première année dans le domaine du dévoloppement, je suis disponible dès janvier 2027.</p>
+      </article>
+    </section>
+
+    <!-- ===== E5 : NOUVEAU, des cartes de projets en grille ===== -->
+    <section id="e5" class="onglet">
+      <h2>Épreuve E5 : mes réalisations</h2>
+      <div class="grille-projets">
+        <article class="carte projet">
+          <img src="images/projet-portfolio.svg" alt="Capture de mon portfolio">
+          <h3>Mon portfolio</h3>
+          <p>Création et mise en ligne de mon portfolio professionnel.</p>
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub</span>
+        </article>
+        <article class="carte projet">
+          <img src="images/projet-glpi.svg" alt="Capture du parc GLPI">
+          <h3>Parc informatique GLPI</h3>
+          <p>Inventaire des postes et traitement de tickets.</p>
+          <span class="tag">GLPI</span><span class="tag">Support</span>
+        </article>
+        <article class="carte projet">
+          <img src="images/projet-site-asso.svg" alt="Capture du site de l'association">
+          <h3>Site d'une association</h3>
+          <p>Page web de présentation pour une association sportive.</p>
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== E6 ===== -->
+    <section id="e6" class="onglet">
+      <h2>Épreuve E6 : option SLAM</h2>
+      <p>L'option SLAM forme à la conception et au développement d'applications.</p>
+      <div class="grille-projets">
+        <article class="carte projet">
+          <img src="images/projet-appli.svg" alt="Maquette de l'application">
+          <h3>Application de gestion (en cours)</h3>
+          <p>Application web PHP et MySQL pour gérer des réservations.</p>
+          <span class="tag">PHP</span><span class="tag">MySQL</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== VEILLE : NOUVEAU, une barre de recherche ===== -->
+    <section id="veille" class="onglet">
+      <h2>Veille technologique</h2>
+      <p><strong>Sujet :</strong> la cybersécurité des PME. <strong>Outils :</strong> Google Alerts, Feedly.</p>
+      <input type="search" id="recherche-veille" placeholder="Rechercher un article (ex. sauvegarde)">
+      <div id="liste-veille"></div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="onglet">
+      <h2>Me contacter</h2>
+      <div class="carte">
+        <p>Mail : <a href="mailto:lina.martin.pro@exemple.fr">lina.martin.pro@exemple.fr</a></p>
+        <p>LinkedIn : <a href="https://www.linkedin.com/" target="_blank">mon profil</a></p>
+        <p>GitHub : <a href="https://github.com/" target="_blank">mon GitHub</a></p>
+        <a class="bouton" href="mailto:lina.martin.pro@exemple.fr">M'écrire</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- NOUVEAU : bouton « retour en haut » -->
+  <button id="haut" class="bouton-haut" aria-label="Revenir en haut">↑</button>
+
+  <footer>
+    <!-- NOUVEAU : l'année est écrite automatiquement par script.js -->
+    <p>© <span id="annee"></span> Lina Martin | BTS SIO | Portfolio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
