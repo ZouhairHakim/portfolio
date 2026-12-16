@@ -109,9 +109,9 @@ nav { display: flex; flex-wrap: wrap; gap: 6px; }
 }
 
 .bouton-theme, .burger {
-  background: var(--fond-carte);
-  border: 1px solid var(--couleur-accent);
-  color: white;
+  background: #1e1b2e;
+  border: 1px solid #8b5cf6;
+  color: #ffffff;
   border-radius: 20px;
   padding: 6px 14px;
   font: inherit;
@@ -119,6 +119,25 @@ nav { display: flex; flex-wrap: wrap; gap: 6px; }
   cursor: pointer;
   white-space: nowrap;
   transition: 0.2s;
+}
+
+.bouton-theme:hover {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+/* Quand le site passe en mode clair, le bouton devient blanc avec écriture violette */
+body.sombre .bouton-theme,
+body.sombre .burger {
+  background: #ffffff;
+  border: 1px solid #6d28d9;
+  color: #2e1065;
+}
+
+body.sombre .bouton-theme:hover {
+  background: #ede9fe;
+  color: #2e1065;
+}
 }
 .bouton-theme:hover { background: var(--couleur-accent); }
 .burger { display: none; font-size: 1.2em; }
