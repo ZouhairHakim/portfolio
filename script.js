@@ -1,7 +1,5 @@
 // =====================================================================
 // 1. NAVIGATION ENTRE LES ONGLETS
-// NOUVEAU : on sélectionne tout ce qui a un attribut data-onglet
-// (le menu ET les boutons de la page d'accueil).
 // =====================================================================
 const boutons = document.querySelectorAll("[data-onglet]");
 const onglets = document.querySelectorAll(".onglet");
@@ -17,7 +15,7 @@ function afficherOnglet(id) {
     bouton.classList.toggle("actif", bouton.dataset.onglet === id);
   });
 
-  menu.classList.remove("ouvert");          // referme le menu sur téléphone
+  menu.classList.remove("ouvert");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -28,40 +26,44 @@ boutons.forEach(function (bouton) {
 });
 
 // =====================================================================
-// 2. NOUVEAU : MENU « BURGER » SUR TÉLÉPHONE
+// 2. MENU « BURGER » SUR TÉLÉPHONE
 // =====================================================================
 document.getElementById("burger").addEventListener("click", function () {
-  menu.classList.toggle("ouvert");          // ajoute ou enlève la classe
+  menu.classList.toggle("ouvert");
 });
 
 // =====================================================================
-// 3. NOUVEAU : MODE SOMBRE, mémorisé dans le navigateur
+// 3. MODE CLAIR / SOMBRE (synchronisé avec le thème sombre par défaut)
 // =====================================================================
 const boutonTheme = document.getElementById("theme");
 
-if (localStorage.getItem("theme") === "sombre") {
+// Par défaut le site est sombre, donc le bouton propose "Mode clair"
+boutonTheme.textContent = "Mode clair";
+
+// Si le visiteur avait choisi le mode clair précédemment, on l'applique
+if (localStorage.getItem("theme") === "clair") {
   document.body.classList.add("sombre");
   boutonTheme.textContent = "Mode sombre";
 }
 
 boutonTheme.addEventListener("click", function () {
   document.body.classList.toggle("sombre");
+
   if (document.body.classList.contains("sombre")) {
-    localStorage.setItem("theme", "sombre");
+    localStorage.setItem("theme", "clair");
     boutonTheme.textContent = "Mode sombre";
   } else {
-    localStorage.setItem("theme", "clair");
+    localStorage.setItem("theme", "sombre");
     boutonTheme.textContent = "Mode clair";
   }
 });
 
 // =====================================================================
-// 4. NOUVEAU : BOUTON « RETOUR EN HAUT »
+// 4. BOUTON « RETOUR EN HAUT »
 // =====================================================================
 const boutonHaut = document.getElementById("haut");
 
 window.addEventListener("scroll", function () {
-  // visible seulement quand on a descendu de plus de 300 pixels
   boutonHaut.classList.toggle("visible", window.scrollY > 300);
 });
 
@@ -70,7 +72,7 @@ boutonHaut.addEventListener("click", function () {
 });
 
 // =====================================================================
-// 5. VEILLE TECHNOLOGIQUE + NOUVEAU : RECHERCHE
+// 5. VEILLE TECHNOLOGIQUE + RECHERCHE
 // =====================================================================
 const articlesVeille = [
   {
@@ -99,7 +101,6 @@ const articlesVeille = [
   }
 ];
 
-// La fonction reçoit une liste d'articles et les affiche
 function afficherVeille(liste) {
   const zone = document.getElementById("liste-veille");
   if (liste.length === 0) {
@@ -120,7 +121,6 @@ function afficherVeille(liste) {
   zone.innerHTML = html;
 }
 
-// À chaque lettre tapée, on filtre les articles
 document.getElementById("recherche-veille").addEventListener("input", function () {
   const mot = this.value.toLowerCase();
   const resultats = articlesVeille.filter(function (article) {
@@ -130,7 +130,7 @@ document.getElementById("recherche-veille").addEventListener("input", function (
 });
 
 // =====================================================================
-// 6. NOUVEAU : ANNÉE AUTOMATIQUE DANS LE PIED DE PAGE
+// 6. ANNÉE AUTOMATIQUE DANS LE PIED DE PAGE
 // =====================================================================
 document.getElementById("annee").textContent = new Date().getFullYear();
 
