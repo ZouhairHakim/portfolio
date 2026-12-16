@@ -39,21 +39,19 @@ document.getElementById("burger").addEventListener("click", function () {
 // =====================================================================
 const boutonTheme = document.getElementById("theme");
 
-// Au chargement : si le visiteur avait choisi le mode sombre, on le remet
 if (localStorage.getItem("theme") === "sombre") {
   document.body.classList.add("sombre");
-  boutonTheme.textContent = "Mode clair";
+  boutonTheme.textContent = "Mode sombre";
 }
 
 boutonTheme.addEventListener("click", function () {
   document.body.classList.toggle("sombre");
-  // On mémorise le choix et on change le texte du bouton
   if (document.body.classList.contains("sombre")) {
     localStorage.setItem("theme", "sombre");
-    boutonTheme.textContent = "Mode clair";
+    boutonTheme.textContent = "Mode sombre";
   } else {
     localStorage.setItem("theme", "clair");
-    boutonTheme.textContent = "Mode sombre";
+    boutonTheme.textContent = "Mode clair";
   }
 });
 
