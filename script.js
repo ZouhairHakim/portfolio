@@ -1,29 +1,45 @@
 // =====================================================================
-// 1. NAVIGATION ENTRE LES ONGLETS
-// NOUVEAU : on sélectionne tout ce qui a un attribut data-onglet
-// (le menu ET les boutons de la page d'accueil).
+// 1. NAVIGATION ENTRE LES ONGLETS (Onglets sur PC / Scroll sur Mobile)
 // =====================================================================
 const boutons = document.querySelectorAll("[data-onglet]");
 const onglets = document.querySelectorAll(".onglet");
 const menu = document.getElementById("menu");
 
-function afficherOnglet(id) {
-  onglets.forEach(function (section) {
-    section.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
+function afficherOnglet(id, estUnClic) {
+  const cible = document.getElementById(id);
+  if (!cible) return;
 
+  // Met à jour le bouton actif dans le menu
   boutons.forEach(function (bouton) {
     bouton.classList.toggle("actif", bouton.dataset.onglet === id);
   });
 
-  menu.classList.remove("ouvert");          // referme le menu sur téléphone
+  // Sur téléphone (<= 1024px)
+  if (window.innerWidth <= 1024) {
+    menu.classList.remove("ouvert"); // On ferme d'abord le menu burger
+
+    // On attend 50ms que le menu se referme avant de calculer la position et scroller
+    if (estUnClic) {
+      setTimeout(function () {
+        const position = cible.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: position, behavior: "smooth" });
+      }, 50);
+    }
+    return;
+  }
+
+  // Sur ordinateur (> 750px) : affichage par onglets
+  menu.classList.remove("ouvert");
+  onglets.forEach(function (section) {
+    section.classList.remove("active");
+  });
+  cible.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 boutons.forEach(function (bouton) {
   bouton.addEventListener("click", function () {
-    afficherOnglet(bouton.dataset.onglet);
+    afficherOnglet(bouton.dataset.onglet, true); // "true" indique que c'est un clic
   });
 });
 
@@ -35,25 +51,22 @@ document.getElementById("burger").addEventListener("click", function () {
 });
 
 // =====================================================================
-// 3. NOUVEAU : MODE SOMBRE, mémorisé dans le navigateur
+// 3. INTERRUPTEUR ANIMÉ MODE CLAIR / SOMBRE
 // =====================================================================
-const boutonTheme = document.getElementById("theme");
+const themeToggle = document.getElementById("theme-toggle");
 
-// Au chargement : si le visiteur avait choisi le mode sombre, on le remet
-if (localStorage.getItem("theme") === "sombre") {
+// Au chargement : si le visiteur avait choisi le mode clair, on l'active
+if (localStorage.getItem("theme") === "clair") {
   document.body.classList.add("sombre");
-  boutonTheme.textContent = "Mode clair";
 }
 
-boutonTheme.addEventListener("click", function () {
+themeToggle.addEventListener("click", function () {
   document.body.classList.toggle("sombre");
-  // On mémorise le choix et on change le texte du bouton
+
   if (document.body.classList.contains("sombre")) {
-    localStorage.setItem("theme", "sombre");
-    boutonTheme.textContent = "Mode clair";
-  } else {
     localStorage.setItem("theme", "clair");
-    boutonTheme.textContent = "Mode sombre";
+  } else {
+    localStorage.setItem("theme", "sombre");
   }
 });
 
@@ -138,4 +151,4 @@ document.getElementById("annee").textContent = new Date().getFullYear();
 
 // Au chargement de la page
 afficherVeille(articlesVeille);
-afficherOnglet("accueil");
+afficherOnglet("accueil", false); // "false" indique que ce n'est pas un clic

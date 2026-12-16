@@ -22,13 +22,16 @@ body.sombre {
 }
 
 /* =====================================================================
-   2. FOND DE JEU VIDÉO + SILHOUETTE EN ARRIÈRE-PLAN
+   2. FOND DE JEU VIDÉO + FOOTER COLLÉ EN BAS (Sticky Footer Flexbox)
    ===================================================================== */
 * { box-sizing: border-box; }
 
 body {
   position: relative;
   margin: 0;
+  min-height: 100vh;          /* Prend au moins 100% de la hauteur de l'écran */
+  display: flex;              /* Empile header, main et footer verticalement */
+  flex-direction: column;
   font-family: var(--police);
   color: var(--blanc);
   background-color: var(--noir);
@@ -43,6 +46,7 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+/* Silhouette demi-visage en grand en fond avec fondu */
 body::before {
   content: "";
   position: fixed;
@@ -59,7 +63,6 @@ body::before {
   pointer-events: none;
   z-index: 0;
 
-  /* EFFET DE FONDU : disparaît en douceur vers la droite et vers le bas */
   -webkit-mask-image: linear-gradient(to right, black 45%, transparent 95%),
                       linear-gradient(to bottom, black 75%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -70,7 +73,6 @@ body::before {
   transition: filter 0.3s, opacity 0.3s;
 }
 
-/* En mode clair (body.sombre), la silhouette passe en noir et violet */
 body.sombre::before {
   mix-blend-mode: multiply;
   opacity: 0.18;
@@ -117,20 +119,20 @@ a {
   text-decoration: none;
   transition: 0.15s;
 }
-a:hover {
+a:not(.bouton):hover {
   background: var(--violet);
   color: #ffffff;
   padding: 1px 5px;
 }
 
 /* =====================================================================
-   3. EN-TÊTE & MENU EN PARALLÉLOGRAMME
+   3. EN-TÊTE, MENU & INTERRUPTEUR ANIMÉ SOLEIL / LUNE
    ===================================================================== */
 header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 7, 10, 0.92);
+  background: rgba(7, 7, 10, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 3px solid var(--violet);
   box-shadow: 0 4px 20px rgba(139, 92, 246, 0.25);
@@ -144,11 +146,12 @@ header {
 .logo {
   font-family: "Fredoka", sans-serif;
   font-weight: 700;
-  font-size: 1.5em;
+  font-size: 1.45em;
   margin: 0;
   color: #ffffff;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;        /* Empêche "ZOUHAIR HAKIM" de se couper sur 2 lignes */
   border-left: 6px solid var(--violet);
   padding-left: 12px;
   text-shadow: 2px 2px 0px var(--violet);
@@ -156,8 +159,8 @@ header {
 
 nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
 }
 
 .lien-menu {
@@ -167,8 +170,9 @@ nav {
   font: inherit;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 0.88em;
-  padding: 7px 14px;
+  font-size: 0.85em;
+  padding: 7px 12px;
+  white-space: nowrap;
   cursor: pointer;
   transform: skewX(-16deg);
   transition: all 0.15s ease;
@@ -186,37 +190,89 @@ nav {
   color: #07070a;
   border-color: #ffffff;
   box-shadow: 4px 4px 0px var(--violet);
-  transform: skewX(-16deg) scale(1.07);
+  transform: skewX(-16deg) scale(1.06);
 }
 
-.bouton-theme, .burger {
+/* Interrupteur animé Soleil / Lune */
+.theme-wrapper {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.theme-toggle {
+  position: relative;
+  width: 64px;
+  height: 32px;
+  background: #14141c;
+  border: 2px solid var(--violet);
+  border-radius: 30px;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+body.sombre .theme-toggle {
+  background: #ffffff;
+  border-color: #6d28d9;
+}
+
+.toggle-thumb {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(32px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+}
+
+body.sombre .toggle-thumb {
+  transform: translateX(0px);
+  background: #6d28d9;
+}
+
+.toggle-thumb svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.icon-sun  { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+
+body.sombre .icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+body.sombre .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+.burger {
+  display: none;
   background: var(--violet);
   border: 2px solid #ffffff;
   color: #ffffff;
   padding: 6px 14px;
   font: inherit;
   font-weight: 700;
-  font-size: 0.85em;
-  text-transform: uppercase;
+  font-size: 1.2em;
   cursor: pointer;
-  transform: skewX(-16deg);
-  transition: 0.15s;
+  transform: skewX(-14deg);
 }
-
-.bouton-theme:hover {
-  background: #ffffff;
-  color: #07070a;
-  box-shadow: 4px 4px 0px var(--violet);
-}
-
-.burger { display: none; font-size: 1.2em; }
 
 /* =====================================================================
-   4. CONTENU & TRANSITION D'ONGLET DYNAMIQUE
+   4. CONTENU PRINCIPAL (flex: 1 pousse le footer tout en bas !)
    ===================================================================== */
 main {
   position: relative;
   z-index: 1;
+  flex: 1;                    /* Prend tout l'espace disponible */
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
   padding: 30px;
@@ -242,7 +298,7 @@ main {
 }
 
 /* =====================================================================
-   5. BANNIÈRE HÉROS (Sans photo ronde, mise en page centrée)
+   5. BANNIÈRE HÉROS
    ===================================================================== */
 .hero {
   position: relative;
@@ -337,7 +393,7 @@ body.sombre .hero {
   color: var(--noir);
   border-color: var(--violet);
   box-shadow: 7px 7px 0px var(--violet);
-  transform: skewX(-14deg) translate(-3px, -3px);
+  transform: skewX(-14deg); /* Garde exactement la même position, sans translate ! */
 }
 
 .bouton-secondaire {
@@ -351,10 +407,13 @@ body.sombre .hero {
   background: var(--violet);
   color: #ffffff;
   box-shadow: 7px 7px 0px var(--blanc);
+  transform: skewX(-14deg);
 }
 
+
+
 /* =====================================================================
-   7. COMPÉTENCES RÉALISTES (Débutant 1 mois et demi + Point fort Équipe)
+   7. COMPÉTENCES (Badges style Persona 3)
    ===================================================================== */
 .badges {
   list-style: none;
@@ -377,36 +436,17 @@ body.sombre .hero {
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-/* Mise en avant de ton point fort (Travail en équipe) */
-.badges li:nth-child(6) {
+/* 
+.badges li:last-child {
   border-color: var(--violet);
   box-shadow: 4px 4px 0px var(--violet);
-}
+} */
 
 .badges li:hover {
   background: var(--blanc);
   color: var(--noir);
   border-color: var(--violet);
   transform: skewX(-14deg) translate(-3px, -3px);
-  box-shadow: 5px 5px 0px var(--violet);
-}
-/* Niveaux réalistes après 1 mois et demi de BTS SIO */
-.badges li:nth-child(1)::after { width: 25%; } /* HTML : bases acquises */
-.badges li:nth-child(2)::after { width: 22%; } /* CSS : bases acquises */
-.badges li:nth-child(3)::after { width: 12%; } /* JavaScript : découverte */
-.badges li:nth-child(4)::after { width: 18%; } /* Git : bases */
-.badges li:nth-child(5)::after { width: 15%; } /* GLPI : découverte */
-.badges li:nth-child(6)::after { width: 85%; } /* Travail en équipe : point fort ! */
-
-/* Petite mise en avant sur le point fort (6e badge) */
-.badges li:nth-child(6) {
-  border-color: var(--violet);
-  box-shadow: 4px 4px 0px var(--violet);
-}
-
-.badges li:hover {
-  transform: translate(-3px, -3px);
-  border-color: var(--blanc);
   box-shadow: 5px 5px 0px var(--violet);
 }
 
@@ -490,7 +530,7 @@ body.sombre .hero {
 .frise li::before {
   content: "";
   position: absolute;
-  left: -42px;
+  left: -47px;
   top: 20px;
   width: 16px;
   height: 16px;
@@ -531,7 +571,7 @@ body.sombre .hero {
 .date-article { color: var(--gris-clair); font-size: 0.9em; }
 
 /* =====================================================================
-   11. BOUTON RETOUR EN HAUT & PIED DE PAGE
+   11. BOUTON RETOUR EN HAUT & PIED DE PAGE (Toujours collé tout en bas)
    ===================================================================== */
 .bouton-haut {
   position: fixed;
@@ -555,25 +595,62 @@ body.sombre .hero {
 footer {
   position: relative;
   z-index: 1;
+  width: 100%;
   text-align: center;
   color: var(--gris-clair);
   border-top: 2px solid var(--gris-moyen);
-  padding: 25px;
-  margin-top: 50px;
+  background: rgba(7, 7, 10, 0.4);
+  padding: 22px;
+  margin-top: auto;           /* Garanti que le footer reste collé en bas */
+}
+
+body.sombre footer {
+  background: rgba(255, 255, 255, 0.6);
 }
 
 /* =====================================================================
-   12. TÉLÉPHONE (Responsive)
+   12. RESPONSIVE PARFAIT (Tablettes et Téléphones <= 1024px)
    ===================================================================== */
-@media (max-width: 750px) {
-  header { flex-wrap: wrap; padding: 12px 15px; }
+@media (max-width: 1024px) {
+  header { flex-wrap: wrap; padding: 12px 20px; }
   .burger { display: block; }
-  nav { display: none; width: 100%; flex-direction: column; order: 10; padding-top: 10px; }
+  nav { display: none; width: 100%; flex-direction: column; align-items: stretch; order: 10; padding-top: 12px; }
   nav.ouvert { display: flex; }
-  .lien-menu { transform: none; text-align: left; }
+  .lien-menu { transform: none; text-align: left; padding: 10px 14px; }
   .lien-menu.actif { transform: none; }
-  .hero h1 { font-size: 2em; }
+
+  /* Interrupteur Soleil/Lune séparé en bas du menu burger */
+  .theme-wrapper {
+    margin: 12px 0 4px 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--gris-moyen);
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Vue scroll complète sur mobile et tablette */
+  .onglet {
+    display: block !important;
+    margin-bottom: 50px;
+    scroll-margin-top: 85px;
+  }
+
+  main { padding: 20px; }
+  body::before { width: 320px; opacity: 0.16; }
+}
+
+/* Ajustements fins pour petits smartphones (<= 550px) */
+@media (max-width: 550px) {
+  header { padding: 10px 15px; }
+  .logo { font-size: 1.2em; }
+  .hero { padding: 45px 18px 35px 18px; box-shadow: 7px 7px 0px var(--violet); }
+  .hero h1 { font-size: 1.9em; }
   .hero::after { display: none; }
-  body::before { width: 260px; opacity: 0.14; }
+  h2 { font-size: 1.3em; padding: 8px 24px 8px 14px; }
+  .bouton { display: block; width: 100%; margin: 8px 0; text-align: center; }
+  .badges li { width: 100%; transform: none; }
+  .badges li:hover { transform: none; }
+  .grille-projets { grid-template-columns: 1fr; }
+  body::before { width: 220px; opacity: 0.12; }
   main { padding: 15px; }
 }
